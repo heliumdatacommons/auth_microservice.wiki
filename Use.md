@@ -1,4 +1,4 @@
-The commonsshare web app backend will be able to retrieve tokens with a request like the one below.  Token values are not valid.  verify=False is needed due to self-signed cert currently in use:
+A backend app will be able to retrieve tokens with a request like the one below.  This should not be called via any client-side code due to the inclusion of secrets.  Token values shown are not valid.  verify=False is needed due to self-signed cert currently in use:
 ```
 >>> r = requests.get('https://test.commonsshare.org/token', 
     headers={
