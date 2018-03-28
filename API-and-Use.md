@@ -11,6 +11,8 @@ A backend app will be able to retrieve tokens with a request like the one below.
 verify=False)
 ```
 
+If an application receives a url and redirect their user to it, then wants to wait until the user logs in, it can either poll with the above request, or add `'block':30` to the params.  30 is the value in seconds that the service will block, and can be any positive number up to the max configured in the service.  
+
 On success:
 ```
 >>> r.status_code
@@ -31,6 +33,12 @@ On failure due to invalid api-key:
 ```
 >>> r.status_code
 403
+```
+
+On a blocking request for a token which could not be met in the specified timeout:
+```
+>>> r.status_code
+404
 ```
 
 On failure for reason other than need to re-authenticate (malformed request, or internal error):
