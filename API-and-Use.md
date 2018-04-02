@@ -50,7 +50,7 @@ On failure for reason other than need to re-authenticate (malformed request, or 
 
 
 # Manual login:
-First you need to generate a login url.  Each is unique, and login responses from unrecognized urls will simply be discarded.
+First you need to generate a login url.  Each is unique, and login responses from unrecognized urls will be discarded.
 ```
 $ curl -k "https://test.commonsshare.org/authorize?provider=globus&scope=openid"
 {"authorization_url": "https://auth.globus.org/v2/oauth2/authorize?nonce=RANDOM_NONCE_STRING&state=<opaque-state-value>&redirect_uri=https://test.commonsshare.org/authcallback&client_id=6b186d5d-c671-4fb3-b8bd-d86b60e4a5e0&scope=openid%20email%20profile&response_type=code&access_type=offline&login%20consent"}
