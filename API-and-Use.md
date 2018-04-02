@@ -53,7 +53,7 @@ On failure for reason other than need to re-authenticate (malformed request, or 
 First you need to generate a login url.  Each is unique, and login responses from unrecognized urls will simply be discarded.
 ```
 $ curl -k "https://test.commonsshare.org/authorize?provider=globus&scope=openid"
-{"authorization_url": "https://auth.globus.org/v2/oauth2/authorize?nonce=RANDOM_NONCE_STRING&state=<opaque-state-value>&redirect_uri=https://test.commonsshare.org/authcallback&client_id=6b186d5d-c671-4fb3-b8bd-d86b60e4a5e0&scope=openid&response_type=code&access_type=offline&login%20consent"}
+{"authorization_url": "https://auth.globus.org/v2/oauth2/authorize?nonce=RANDOM_NONCE_STRING&state=<opaque-state-value>&redirect_uri=https://test.commonsshare.org/authcallback&client_id=6b186d5d-c671-4fb3-b8bd-d86b60e4a5e0&scope=openid%20email%20profile&response_type=code&access_type=offline&login%20consent"}
 ```
 
 The nonce value in the url is used to map a login callback to a specific user's login request.  A client can wait for the login callback to be received (in this case from globus auth) by submitting a blocking request to the service, and providing a timeout and the nonce value to wait for.  Currently, knowledge of this nonce value is sufficient to acquire the user's uid/subject id, but no other information like the access_token itself.  This ability may be removed in the future once CommonsShare account creation functionality is completed.  A global max timeout will also be implemented, after which any login request from the returned url will be treated as invalid.
@@ -72,3 +72,15 @@ This value must then be set for the irods user that this globus user account wil
 ```
 [irods] $ iadmin aua <your-irods-user>  "01234567-c567-a1b2-abcd-0123456789ab"
 ```
+
+Now your irods account is linked to a globus account.  Next is to tell your irods client to use the OpenID Connect irods plugin.  In your `~/.irods/irods_environment.json` file, add the following two lines, replacing the scheme and user values if you are using another one already (pam,kerberos,etc).  The `openid_provider` value tells the irods plugin that when it talks to the token microservice, to use the 'globus' provider, which must be configured in the microservice.  Additional providers for both OIDC and OAuth2.0 can be configured in the microservice, and it can be extended to handle the specifics of those providers.
+```
+{
+    ...
+    "irods_user_name": "<your-irods-user>",
+    "irods_authentication_scheme": "openid",
+    "openid_provider": "globus"
+}
+```
+
+Now run `iinit`.  You will be presented with a url, which must be browsed to, which establishes your session in iRODS.  Note that the timeout on the validity of this url defaults to 60 seconds, after which iRODS will stop accepting it.  Upon successful user login at this url, `iinit` should exit gracefully, and the other icommands should be successfully authenticated as well. 
