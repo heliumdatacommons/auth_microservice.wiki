@@ -63,7 +63,7 @@ $ curl -k "https://test.commonsshare.org/subject_by_nonce?block=60&nonce=RANDOM_
 
 When this request is listening for a response, the user can now browse to the 'authorization_url' value from the first curl command.  Once the block threshold is received or a login callback is received for that nonce value, curl will return.
 
-On success: 
+On success (value is specific to your user): 
 ```
 {"uid": "01234567-c567-a1b2-abcd-0123456789ab"}
 ```
